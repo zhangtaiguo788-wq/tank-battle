@@ -1,0 +1,203 @@
+:root {
+  --bg: #08130f;
+  --surface: #12241d;
+  --surface-bright: #1c3329;
+  --line: rgba(139, 171, 130, 0.2);
+  --text: #ecebd4;
+  --muted: #8ca08b;
+  --green: #b4d14b;
+  --green-bright: #ddf26c;
+  --orange: #ee944f;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(180, 209, 75, 0.12), transparent 38%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 8px),
+    var(--bg);
+}
+
+.shell {
+  width: min(1040px, calc(100vw - 36px));
+  padding: 26px 28px 22px;
+  background: rgba(13, 28, 22, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 28px 70px var(--shadow);
+}
+
+.header,
+.hud,
+.controls {
+  display: flex;
+  align-items: center;
+}
+
+.header {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font: 700 11px/1 "Consolas", monospace;
+  letter-spacing: 0.24em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: 0.08em;
+}
+
+.restart,
+.primary {
+  padding: 11px 18px;
+  color: var(--text);
+  font-weight: 700;
+  background: var(--surface-bright);
+  border: 1px solid rgba(180, 209, 75, 0.34);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.restart:hover,
+.primary:hover {
+  transform: translateY(-1px);
+  border-color: var(--green);
+}
+
+.primary {
+  color: #172111;
+  background: var(--green);
+}
+
+.primary:hover {
+  background: var(--green-bright);
+}
+
+.hud {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat strong {
+  color: var(--green-bright);
+  font: 700 18px/1 "Consolas", monospace;
+}
+
+.arena {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(180, 209, 75, 0.22);
+  background: #0c1713;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 13, 11, 0.7);
+  backdrop-filter: blur(3px);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  max-width: 430px;
+  padding: 32px;
+  text-align: center;
+  background: rgba(18, 36, 29, 0.98);
+  border: 1px solid rgba(180, 209, 75, 0.3);
+  border-radius: 16px;
+}
+
+.panel h2 {
+  margin: 10px 0;
+  font-size: 34px;
+}
+
+.panel p:not(.eyebrow) {
+  margin: 0 0 24px;
+  color: #b1beae;
+  line-height: 1.65;
+}
+
+.controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  padding-top: 17px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.controls p {
+  margin: 0;
+}
+
+kbd {
+  padding: 4px 8px;
+  color: var(--text);
+  font: 12px "Consolas", monospace;
+  background: var(--surface-bright);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+@media (max-width: 680px) {
+  .shell {
+    width: 100%;
+    padding: 18px 12px;
+    border-radius: 0;
+  }
+
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat {
+    padding: 9px 12px;
+  }
+}
