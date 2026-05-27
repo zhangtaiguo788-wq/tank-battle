@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tank Battle | 坦克大战</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">BATTLEFIELD // ALPHA</p>
+          <h1>坦克大战</h1>
+        </div>
+        <button id="restart" class="restart" type="button">重新部署</button>
+      </header>
+
+      <section class="hud" aria-label="游戏信息">
+        <div class="stat">
+          <span>得分</span>
+          <strong id="score">0000</strong>
+        </div>
+        <div class="stat">
+          <span>生命</span>
+          <strong id="lives">3</strong>
+        </div>
+        <div class="stat">
+          <span>波次</span>
+          <strong id="wave">01</strong>
+        </div>
+        <div class="stat">
+          <span>敌军</span>
+          <strong id="enemies">0</strong>
+        </div>
+      </section>
+
+      <section class="arena">
+        <canvas id="game" width="960" height="600" aria-label="坦克大战游戏区域"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="panel">
+            <p id="overlay-kicker" class="eyebrow">MISSION READY</p>
+            <h2 id="overlay-title">守住基地</h2>
+            <p id="overlay-text">
+              消灭敌军坦克，坚持到下一波增援。撞墙也没事，但别让炮弹击中你。
+            </p>
+            <button id="start" class="primary" type="button">开始战斗</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <p><kbd>W A S D</kbd> / <kbd>方向键</kbd> 移动</p>
+        <p><kbd>空格</kbd> 发射炮弹</p>
+        <p><kbd>P</kbd> 暂停</p>
+      </footer>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
